@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Open in Cursor</title>
+    <script>
+      (function () {
+        const url = new URL(window.location.href);
+        const subdomain = url.searchParams.get("subdomain");
+        const interfaceId = url.searchParams.get("interface_id");
+
+        if (!subdomain || !interfaceId) {
+          return;
+        }
+
+        const cursorUrl =
+          "cursor://brynq.dev-tools-extension/open-client?" +
+          new URLSearchParams({
+            subdomain: subdomain,
+            interface_id: interfaceId,
+          }).toString();
+
+        window.location.replace(cursorUrl);
+      })();
+    </script>
+  </head>
+  <body>
+    <h1>Open in Cursor</h1>
+    <p>If Cursor does not open automatically, use the button below.</p>
+    <p id="status">Preparing link…</p>
+    <p><a id="manual-link" href="#">Open manually</a></p>
+
+    <script>
+      const url = new URL(window.location.href);
+      const subdomain = url.searchParams.get("subdomain");
+      const interfaceId = url.searchParams.get("interface_id");
+      const status = document.getElementById("status");
+      const manualLink = document.getElementById("manual-link");
+
+      if (!subdomain || !interfaceId) {
+        status.textContent =
+          "Missing required parameters: subdomain and interface_id";
+      } else {
+        const cursorUrl =
+          "cursor://brynq.dev-tools-extension/open-client?" +
+          new URLSearchParams({
+            subdomain: subdomain,
+            interface_id: interfaceId,
+          }).toString();
+
+        manualLink.href = cursorUrl;
+        manualLink.textContent = `Open ${subdomain} / ${interfaceId} in Cursor`;
+      }
+    </script>
+  </body>
+</html>
