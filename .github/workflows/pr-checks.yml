@@ -13,6 +13,14 @@ name: PR Checks
 on:
   pull_request:
     branches: [master, main]
+    # `edited` is required for the AI self-review gate (AIREV001): the
+    # BRYNQ-AI-REVIEW marker is pasted into the PR description *after* the PR
+    # exists, and the default types (opened/synchronize/reopened) do not fire on
+    # a description edit. Re-running the failed run does not help either — a
+    # re-run replays the original event payload, i.e. the body without the
+    # marker — so without `edited` the only way to turn the gate green is to
+    # close and reopen the PR.
+    types: [opened, synchronize, reopened, edited]
 
 # Minimal least-privilege defaults; reusable workflow declares its own permissions block.
 permissions:
